@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Bahaya Vape &amp; Rokok</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: radial-gradient(circle at top, #240606 0%, #0d0d0d 55%, #050505 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 30px 15px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #121212;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #4a0e0e;
+            box-shadow: 0 12px 45px rgba(229, 29, 29, 0.22);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #990000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            color: #ff2b2b;
+            font-size: 2.1em;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 16px rgba(255, 43, 43, 0.45);
+        }
+        header p {
+            color: #b5b5b5;
+            margin-top: 8px;
+            font-size: 0.95em;
+        }
+        .section {
+            margin-top: 28px;
+            padding: 25px;
+            border: 1px solid #331010;
+            border-radius: 12px;
+            background: linear-gradient(150deg, #191919, #101010);
+        }
+        h2 {
+            color: #ff4d4d;
+            margin-bottom: 10px;
+            font-size: 1.35em;
+        }
+        p.desc {
+            color: #cccccc;
+            margin-bottom: 20px;
+            line-height: 1.55;
+        }
+
+        /* --- TOMBOL --- */
+        button {
+            background: linear-gradient(135deg, #a80000, #ff1e1e);
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 6px 4px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 14px rgba(255, 30, 30, 0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 30, 30, 0.55);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-dark {
+            background: #242424;
+            border: 1px solid #484848;
+            box-shadow: none;
+        }
+        .btn-dark:hover {
+            background: #333333;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.08);
+        }
+        .btn-fact {
+            background: linear-gradient(135deg, #145a32, #27ae60);
+            box-shadow: 0 4px 14px rgba(39, 174, 96, 0.3);
+        }
+        .btn-fact:hover {
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.55);
+        }
+        .btn-myth {
+            background: linear-gradient(135deg, #8b0000, #ff1e1e);
+            box-shadow: 0 4px 14px rgba(255, 30, 30, 0.35);
+        }
+        .btn-choice {
+            background: #1f1414;
+            border: 1px solid #5a1818;
+            box-shadow: none;
+            font-size: 13.5px;
+            padding: 10px 14px;
+        }
+        .btn-choice:hover {
+            background: #331414;
+            border-color: #ff3b3b;
+            box-shadow: 0 4px 12px rgba(255, 43, 43, 0.25);
+        }
+
+        /* --- FITUR 1: SCANNER BIBIR --- */
+        .scanner-box {
+            text-align: center;
+        }
+        .camera-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto 15px auto;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #ff2b2b;
+            background: #000000;
+        }
+        video {
+            width: 100%;
+            display: block;
+            transform: scaleX(-1);
+        }
+        .lip-guide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 145px;
+            height: 65px;
+            border: 2px dashed #ff5c5c;
+            border-radius: 50px;
+            pointer-events: none;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+        }
+        .lip-label {
+            position: absolute;
+            top: calc(50% + 40px);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #ff9999;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 2px 8px;
+            border-radius: 4px;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .laser-line {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #ff1e1e;
+            box-shadow: 0 0 12px #ff1e1e, 0 0 20px #ffffff;
+            animation: scanAnim 1.4s infinite linear;
+        }
+        @keyframes scanAnim {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+        .result-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            text-align: left;
+            line-height: 1.55;
+        }
+
+        /* --- FITUR 2: SIMULASI PARU-PARU --- */
+        .lung-stage {
+            position: relative;
+            background: #0b0b0b;
+            border: 1px solid #2b2b2b;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+        .smoke-puff {
+            position: absolute;
+            top: 12px;
+            left: 50%;
+            width: 55px;
+            height: 55px;
+            margin-left: -27px;
+            background: radial-gradient(circle, rgba(225,225,225,0.85) 0%, rgba(140,140,140,0) 72%);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke-active {
+            animation: smokeFlow 1.5s ease-out forwards;
+        }
+        @keyframes smokeFlow {
+            0% { transform: translateY(-15px) scale(0.5); opacity: 0.9; }
+            50% { transform: translateY(65px) scale(1.7); opacity: 0.65; }
+            100% { transform: translateY(135px) scale(2.5); opacity: 0; }
+        }
+        .lung-svg {
+            width: 250px;
+            height: 220px;
+            animation: breathe 3.2s infinite ease-in-out;
+            transition: filter 0.4s ease;
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        #leftLobe, #rightLobe {
+            transition: fill 0.5s ease;
+        }
+        #tarSpots {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .meter-wrap {
+            width: 100%;
+            max-width: 400px;
+            background: #222222;
+            height: 14px;
+            border-radius: 10px;
+            margin: 14px 0 8px 0;
+            overflow: hidden;
+            border: 1px solid #3f3f3f;
+        }
+        .meter-fill {
+            height: 100%;
+            width: 100%;
+            background: #2ecc71;
+            transition: width 0.4s ease, background 0.4s ease;
+        }
+        #lungStatus {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .lung-detail-box {
+            width: 100%;
+            max-width: 560px;
+            background: #141010;
+            border: 1px solid #381515;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            text-align: left;
+        }
+        .lung-detail-text {
+            font-size: 0.92em;
+            color: #e6d6d6;
+            line-height: 1.55;
+            margin-bottom: 12px;
+        }
+        .day-counter-row {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.88em;
+            font-weight: bold;
+            color: #ff9999;
+            margin-bottom: 6px;
+        }
+        .year-bar-wrap {
+            width: 100%;
+            height: 9px;
+            background: #231818;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid #3f2222;
+        }
+        .year-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f39c12, #ff2b2b);
+            transition: width 0.4s ease;
+        }
+
+        /* --- FITUR 3: MATERI & SUMBER --- */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        @media (max-width: 650px) {
+            .info-grid { grid-template-columns: 1fr; }
+        }
+        .info-card {
+            background: #1b1010;
+            padding: 18px;
+            border-left: 4px solid #ff2b2b;
+            border-radius: 8px;
+        }
+        .info-card h3 {
+            color: #ff6666;
+            margin-bottom: 8px;
+            font-size: 1.08em;
+        }
+        .info-card p {
+            color: #dddddd;
+            font-size: 0.92em;
+            line-height: 1.6;
+        }
+        .source {
+            margin-top: 10px;
+            font-size: 0.8em;
+            color: #ff9e9e;
+            font-style: italic;
+            border-top: 1px solid #361919;
+            padding-top: 8px;
+        }
+
+        /* --- FITUR 4: KALKULATOR KERUGIAN & PERBANDINGAN --- */
+        .calc-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 650px) {
+            .calc-controls { grid-template-columns: 1fr; }
+        }
+        .input-group label {
+            display: block;
+            font-size: 0.9em;
+            color: #ff9999;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 11px 14px;
+            background: #0d0d0d;
+            border: 1px solid #444444;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #ff2b2b;
+        }
+        .period-hint {
+            font-size: 0.85em;
+            color: #ffb3b3;
+            margin-top: 10px;
+        }
+        .loss-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+        @media (max-width: 650px) {
+            .loss-grid { grid-template-columns: 1fr; }
+        }
+        .loss-card {
+            background: #0d0d0d;
+            border: 1px solid #3a1212;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        }
+        .loss-card:hover {
+            transform: translateY(-2px);
+            border-color: #ff5c5c;
+        }
+        .loss-card.selected-period {
+            border: 2px solid #ff2b2b;
+            background: #230d0d;
+            box-shadow: 0 0 16px rgba(255, 43, 43, 0.28);
+        }
+        .loss-card .period {
+            font-size: 0.85em;
+            color: #aaaaaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .loss-card.selected-period .period {
+            color: #ff9999;
+            font-weight: bold;
+        }
+        .loss-card .amount {
+            font-size: 1.35em;
+            font-weight: bold;
+            color: #ff3b3b;
+            margin-top: 6px;
+        }
+        .loss-card .badge-pilih {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #1f1f1f;
+            color: #cccccc;
+        }
+        .loss-card.selected-period .badge-pilih {
+            background: #990000;
+            color: #ffffff;
+        }
+        .reward-box {
+            margin-top: 18px;
+            background: linear-gradient(135deg, #1b1010, #121c15);
+            border: 1px solid #2ecc71;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .reward-box h3 {
+            color: #82e0aa;
+            font-size: 1.05em;
+            margin-bottom: 10px;
+        }
+        .reward-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        @media (max-width: 650px) {
+            .reward-list { grid-template-columns: 1fr; }
+        }
+        .reward-list li {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 3px solid #2ecc71;
+            font-size: 0.92em;
+            color: #e8f8f5;
+        }
+
+        /* --- FITUR 5: SOAL BERTAHAP & MINI GAME MITOS VS FAKTA + SOAL KILAT --- */
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #180c0c;
+            border: 1px solid #4d1414;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+        .stage-pill {
+            background: #990000;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 999px;
+            letter-spacing: 0.5px;
+        }
+        .stage-score {
+            font-size: 0.92em;
+            color: #ffb3b3;
+            font-weight: bold;
+        }
+        .question-block {
+            background: #141414;
+            border: 1px solid #2c2c2c;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .q-title {
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .quiz-option {
+            display: block;
+            background: #1b1b1b;
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #333333;
+            cursor: pointer;
+            color: #eeeeee;
+            font-size: 0.94em;
+        }
+        .quiz-option:hover {
+            border-color: #ff2b2b;
+            background: #261313;
+        }
+        .quiz-option input {
+            margin-right: 10px;
+            accent-color: #ff2b2b;
+        }
+        .stage-panel {
+            display: none;
+        }
+        .stage-panel.active {
+            display: block;
+        }
+
+        .game-box {
+            margin-top: 24px;
+            padding: 20px;
+            background: #140b0b;
+            border: 1px solid #4a1212;
+            border-radius: 10px;
+        }
+        .game-hud {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-weight: bold;
+            color: #ff9999;
+        }
+        .card-stage {
+            background: #0b0b0b;
+            border: 1px solid #3a1212;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .card-timer-bar {
+            width: 100%;
+            height: 8px;
+            background: #222222;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .card-timer-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #ff1e1e, #ff6b6b);
+            transition: width 0.1s linear;
+        }
+        .card-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            background: #281010;
+            color: #ff8a8a;
+            border: 1px solid #5c1a1a;
+        }
+        .statement-text {
+            font-size: 1.05em;
+            color: #ffffff;
+            min-height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+        .mf-actions, .mc-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        .mc-actions {
+            display: none;
+        }
+        .feedback-strip {
+            min-height: 24px;
+            font-size: 0.9em;
+            margin-top: 12px;
+            color: #ffb3b3;
+        }
+
+        /* --- FITUR 6: ESAI REFLEKSI --- */
+        .essay-label {
+            display: block;
+            margin-bottom: 10px;
+            color: #f0f0f0;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            background: #0d0d0d;
+            color: #f5f5f5;
+            border: 1px solid #444444;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #ff2b2b;
+            box-shadow: 0 0 10px rgba(255, 43, 43, 0.25);
+        }
+        .essay-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 0.85em;
+            color: #aaaaaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Bahaya Vape &amp; Rokok</h1>
+        <p>Media Edukasi Interaktif Kesehatan Paru-Paru &amp; Pembuluh Darah</p>
+    </header>
+
+    <!-- 1. SCANNER BIBIR -->
+    <div class="section scanner-box">
+        <h2>1. Scanner Analisa Kesehatan Bibir</h2>
+        <p class="desc">Aktifkan kamera, posisikan bibir di dalam bingkai, lalu tekan tombol scan untuk melihat simulasi analisa warna dan sirkulasi.</p>
+
+        <div class="camera-wrapper">
+            <video id="video" autoplay playsinline></video>
+            <div class="lip-guide"></div>
+            <div class="lip-label">Posisikan Bibir di Sini</div>
+            <div id="laserLine" class="laser-line"></div>
+        </div>
+        <canvas id="canvas" style="display:none;"></canvas>
+
+        <div>
+            <button class="btn-dark" onclick="startCamera()">Aktifkan Kamera</button>
+            <button class="btn-dark" onclick="stopCamera()">Matikan Kamera</button>
+            <button onclick="scanLip()">Scan Bibir Sekarang</button>
+        </div>
+
+        <div id="scanResult" class="result-box"></div>
+    </div>
+
+    <!-- 2. SIMULASI PARU-PARU -->
+    <div class="section">
+        <h2>2. Simulasi Paru-Paru Saat Vape / Merokok</h2>
+        <p class="desc">Tekan <strong>Hisap Vape / Rokok</strong> untuk melihat asap masuk, warna paru-paru berubah, bercak tar muncul, ritme napas makin cepat, penjelasan per persentase, serta hitungan hari menuju 1 tahun (365 hari).</p>
+
+        <div class="lung-stage">
+            <div id="smoke1" class="smoke-puff"></div>
+            <div id="smoke2" class="smoke-puff" style="left: 43%;"></div>
+            <div id="smoke3" class="smoke-puff" style="left: 57%;"></div>
+
+            <svg id="lungSvg" class="lung-svg" viewBox="0 0 240 210">
+                <path d="M112 10 L112 75 L90 105 M128 10 L128 75 L150 105" stroke="#d9d9d9" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M112 25 L128 25 M112 40 L128 40 M112 55 L128 55" stroke="#7a7a7a" stroke-width="2"/>
+
+                <path id="leftLobe" d="M105 65 C65 65, 25 105, 25 160 C25 185, 55 195, 95 185 C105 182, 108 165, 105 65 Z" fill="#ff6b81"/>
+                <path id="rightLobe" d="M135 65 C175 65, 215 105, 215 160 C215 185, 185 195, 145 185 C135 182, 132 165, 135 65 Z" fill="#ff6b81"/>
+
+                <path d="M95 100 L65 125 M80 112 L75 145 M65 125 L45 140" stroke="rgba(255,255,255,0.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M145 100 L175 125 M160 112 L165 145 M175 125 L195 140" stroke="rgba(255,255,255,0.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <g id="tarSpots" fill="#170b0b">
+                    <circle cx="60" cy="130" r="8"/>
+                    <circle cx="48" cy="160" r="11"/>
+                    <circle cx="80" cy="165" r="7"/>
+                    <circle cx="180" cy="130" r="9"/>
+                    <circle cx="192" cy="160" r="12"/>
+                    <circle cx="160" cy="165" r="6"/>
+                </g>
+            </svg>
+
+            <div class="meter-wrap">
+                <div id="healthBar" class="meter-fill"></div>
+            </div>
+            <p id="lungStatus"><strong>Kesehatan Paru-Paru: 100%</strong> — Sehat &amp; Bersih</p>
+
+            <div class="lung-detail-box">
+                <p id="lungDetailText" class="lung-detail-text">
+                    <strong>100% (Sehat Optimal):</strong> Kantung udara (alveoli) bersih, silia saluran napas bekerja normal menyaring kotoran, dan pertukaran oksigen berjalan lancar.
+                </p>
+                <div class="day-counter-row">
+                    <span>Paparan: <span id="lungDayCount">Hari ke-0</span> / 365 hari (1 tahun)</span>
+                    <span>Sisa menuju 1 tahun: <span id="lungDayLeft">365 hari</span></span>
+                </div>
+                <div class="year-bar-wrap">
+                    <div id="yearBarFill" class="year-bar-fill"></div>
+                </div>
+            </div>
+
+            <div>
+                <button onclick="smokeAction()">Hisap Vape / Rokok</button>
+                <button class="btn-dark" onclick="resetLungs()">Reset Paru-Paru Sehat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. PENJELASAN BAHAYA & SUMBER -->
+    <div class="section">
+        <h2>3. Penjelasan Bahaya Vape &amp; Rokok</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Kerusakan Paru &amp; Zat Berbahaya</h3>
+                <p>Rokok maupun vape mengandung nikotin dan zat kimia aerosol (seperti logam berat, formaldehida, dan perasa kimia) yang dapat memicu peradangan paru akut (EVALI), iritasi saluran napas, dan penurunan fungsi paru.</p>
+                <p class="source">Sumber: Perhimpunan Dokter Paru Indonesia (PDPI) &amp; Kementerian Kesehatan RI.</p>
+            </div>
+            <div class="info-card">
+                <h3>Bibir Gelap &amp; Gangguan Jantung</h3>
+                <p>Nikotin menyempitkan pembuluh darah (vasokonstriksi) sehingga aliran darah dan oksigen berkurang. Hal ini membuat bibir tampak lebih gelap/kering dan membebani kerja jantung.</p>
+                <p class="source">Sumber: World Health Organization (WHO) &amp; RS Jantung dan Pembuluh Darah Harapan Kita.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. KALKULATOR KERUGIAN & PERBANDINGAN -->
+    <div class="section">
+        <h2>4. Kalkulator Kerugian Uang &amp; Perbandingan Impian</h2>
+        <p class="desc">Selain merusak tubuh, kebiasaan rokok dan vape menguras uang saku. Masukkan estimasi pengeluaran mingguan lalu klik periode <strong>Minggu</strong>, <strong>Bulan</strong>, atau <strong>Tahun</strong> untuk melihat rincian dan perbandingannya.</p>
+
+        <div class="calc-controls">
+            <div class="input-group">
+                <label for="weeklySpend">Pengeluaran Rokok / Vape per Minggu (Rp)</label>
+                <input type="number" id="weeklySpend" value="100000" min="0" step="5000" oninput="calculateLoss()">
+            </div>
+            <div class="input-group">
+                <label for="habitPreset">Atau Pilih Contoh Kebiasaan:</label>
+                <select id="habitPreset" onchange="applyPreset()">
+                    <option value="70000">Ringan — Rp 70.000 / minggu (1 liquid kecil / 2 bungkus)</option>
+                    <option value="100000" selected>Sedang — Rp 100.000 / minggu</option>
+                    <option value="175000">Berat — Rp 175.000 / minggu (liquid + coil / 1 bungkus tiap hari)</option>
+                    <option value="250000">Sangat Berat — Rp 250.000 / minggu</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="period-hint">Klik salah satu kartu periode di bawah untuk memilih fokus hitungan:</p>
+        <div class="loss-grid">
+            <div id="cardWeek" class="loss-card" role="button" tabindex="0" onclick="selectPeriod('week')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPeriod('week');}">
+                <div class="period">1 Minggu</div>
+                <div id="lossWeek" class="amount">Rp 100.000</div>
+                <span id="badgeWeek" class="badge-pilih">Pilih Minggu</span>
+            </div>
+            <div id="cardMonth" class="loss-card" role="button" tabindex="0" onclick="selectPeriod('month')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPeriod('month');}">
+                <div class="period">1 Bulan (4 Minggu)</div>
+                <div id="lossMonth" class="amount">Rp 400.000</div>
+                <span id="badgeMonth" class="badge-pilih">Pilih Bulan</span>
+            </div>
+            <div id="cardYear" class="loss-card selected-period" role="button" tabindex="0" onclick="selectPeriod('year')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPeriod('year');}">
+                <div class="period">1 Tahun (52 Minggu)</div>
+                <div id="lossYear" class="amount" style="font-size: 1.5em;">Rp 5.200.000</div>
+                <span id="badgeYear" class="badge-pilih">Terpilih (1 Tahun)</span>
+            </div>
+        </div>
+
+        <div class="reward-box">
+            <h3 id="rewardTitle">Jika uang Rp 5.200.000 dalam 1 tahun digunakan dengan benar, kamu sudah bisa mendapatkan:</h3>
+            <ul id="rewardList" class="reward-list"></ul>
+        </div>
+    </div>
+
+    <!-- 5. SOAL BERTAHAP & MINI GAME MITOS VS FAKTA + SOAL KILAT -->
+    <div class="section">
+        <h2>5. Soal Bertahap &amp; Mini Game Refleksi</h2>
+        <p class="desc">Kerjakan soal secara bertahap dari <strong>Tahap 1</strong> hingga <strong>Tahap 3</strong> (total 6 soal), lalu uji kecepatanmu di mini game di bawahnya.</p>
+
+        <div class="stage-header">
+            <span id="stageLabel" class="stage-pill">TAHAP 1 DARI 3 — DASAR KANDUNGAN &amp; UAP</span>
+            <span class="stage-score">Skor Soal: <span id="stageScore">0</span> / 6 Benar</span>
+        </div>
+
+        <!-- TAHAP 1: SOAL 1 & 2 -->
+        <div id="stage1" class="stage-panel active">
+            <div class="question-block">
+                <p class="q-title">Soal 1. Mengapa paparan nikotin dari rokok atau vape dapat membuat bibir tampak lebih gelap dan membebani pembuluh darah?</p>
+                <label class="quiz-option">
+                    <input type="radio" name="q1" value="A"> A. Karena uapnya mengandung air dingin yang membekukan jaringan bibir.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q1" value="B"> B. Karena nikotin menyebabkan penyempitan pembuluh darah sehingga aliran oksigen dan darah berkurang.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q1" value="C"> C. Karena perasa buah pada vape menambah vitamin pada kulit bibir.
+                </label>
+            </div>
+
+            <div class="question-block">
+                <p class="q-title">Soal 2. Apa yang sebenarnya terjadi ketika cairan vape dipanaskan lalu dihirup?</p>
+                <label class="quiz-option">
+                    <input type="radio" name="q2" value="A"> A. Berubah menjadi uap air murni yang menyegarkan paru-paru.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q2" value="B"> B. Menghasilkan aerosol berisi zat kimia dan partikel halus yang dapat mengiritasi saluran napas.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q2" value="C"> C. Menyaring seluruh racun sebelum masuk ke tenggorokan.
+                </label>
+            </div>
+
+            <button type="button" onclick="checkStage(1)">Periksa Tahap 1</button>
+            <button id="nextBtn1" type="button" class="btn-dark" onclick="goToStage(2)" disabled>Lanjut ke Tahap 2 &rarr;</button>
+        </div>
+
+        <!-- TAHAP 2: SOAL 3 & 4 -->
+        <div id="stage2" class="stage-panel">
+            <div class="question-block">
+                <p class="q-title">Soal 3. Istilah <em>EVALI</em> berkaitan dengan kondisi medis pada bagian tubuh mana?</p>
+                <label class="quiz-option">
+                    <input type="radio" name="q3" value="A"> A. Peradangan atau cedera paru akut terkait penggunaan rokok elektrik/vape.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q3" value="B"> B. Patah tulang belakang akibat duduk terlalu lama.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q3" value="C"> C. Rabun jauh karena menatap layar.
+                </label>
+            </div>
+
+            <div class="question-block">
+                <p class="q-title">Soal 4. Jika seseorang menghabiskan Rp 100.000 per minggu untuk rokok/vape, berapa total biayanya dalam 1 bulan (4 minggu) dan 1 tahun (52 minggu)?</p>
+                <label class="quiz-option">
+                    <input type="radio" name="q4" value="A"> A. Rp 200.000 per bulan dan Rp 1.200.000 per tahun.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q4" value="B"> B. Rp 400.000 per bulan dan Rp 5.200.000 per tahun.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q4" value="C"> C. Rp 1.000.000 per bulan dan Rp 2.500.000 per tahun.
+                </label>
+            </div>
+
+            <button type="button" class="btn-dark" onclick="goToStage(1)">&larr; Kembali ke Tahap 1</button>
+            <button type="button" onclick="checkStage(2)">Periksa Tahap 2</button>
+            <button id="nextBtn2" type="button" class="btn-dark" onclick="goToStage(3)" disabled>Lanjut ke Tahap 3 &rarr;</button>
+        </div>
+
+        <!-- TAHAP 3: SOAL 5 & 6 -->
+        <div id="stage3" class="stage-panel">
+            <div class="question-block">
+                <p class="q-title">Soal 5. Mengapa klaim "vape beraroma buah pasti bebas nikotin dan aman" perlu dikritisi?</p>
+                <label class="quiz-option">
+                    <input type="radio" name="q5" value="A"> A. Karena banyak produk vape tetap mengandung nikotin adiktif dan zat kimia perasa yang bisa mengiritasi paru.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q5" value="B"> B. Karena aroma buah otomatis mengubah zat beracun menjadi oksigen.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q5" value="C"> C. Karena perasa buah hanya berefek pada kuku jari.
+                </label>
+            </div>
+
+            <div class="question-block">
+                <p class="q-title">Soal 6. Pilihan mana yang paling tepat jika uang yang biasa dipakai untuk rokok/vape dialihkan selama 1 tahun?</p>
+                <label class="quiz-option">
+                    <input type="radio" name="q6" value="A"> A. Dibiarkan habis tanpa catatan.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q6" value="B"> B. Ditabung atau dipakai untuk kebutuhan bermanfaat seperti perlengkapan belajar, olahraga, kursus, atau dana darurat.
+                </label>
+                <label class="quiz-option">
+                    <input type="radio" name="q6" value="C"> C. Dipakai untuk menambah konsumsi zat adiktif.
+                </label>
+            </div>
+
+            <button type="button" class="btn-dark" onclick="goToStage(2)">&larr; Kembali ke Tahap 2</button>
+            <button type="button" onclick="checkStage(3)">Periksa Tahap 3</button>
+        </div>
+
+        <div id="quizResult" class="result-box"></div>
+
+        <!-- MINI GAME REFLEKSI: MITOS VS FAKTA + SOAL KILAT -->
+        <div class="game-box">
+            <h3 style="color:#ff6666; margin-bottom:8px;">Mini Game: Deteksi Mitos, Fakta &amp; Soal Kilat</h3>
+            <p class="desc" style="margin-bottom:12px; font-size:0.9em;">
+                Jawab kartu <strong>Mitos / Fakta</strong> maupun <strong>Soal Kilat</strong> sebelum waktu kartu habis! Batas maksimal salah adalah <strong>5 kali</strong>.
+            </p>
+            <div class="game-hud">
+                <span>Skor: <span id="mfScore">0</span></span>
+                <span>Combo: <span id="mfCombo">x1</span></span>
+                <span>Salah: <span id="mfMistakes">0</span> / 5</span>
+                <span>Waktu Total: <span id="mfTime">30</span> detik</span>
+            </div>
+
+            <div class="card-stage">
+                <div class="card-timer-bar">
+                    <div id="cardBar" class="card-timer-fill"></div>
+                </div>
+                <div id="cardBadge" class="card-badge">Siap Dimulai</div>
+                <div id="statementBox" class="statement-text">
+                    Tekan "Mulai Tantangan" untuk menjawab kartu Mitos/Fakta dan Soal Kilat!
+                </div>
+                <div id="mfActions" class="mf-actions">
+                    <button id="btnFact" type="button" class="btn-fact" onclick="answerMythFact(true)" disabled>FAKTA</button>
+                    <button id="btnMyth" type="button" class="btn-myth" onclick="answerMythFact(false)" disabled>MITOS</button>
+                </div>
+                <div id="mcActions" class="mc-actions">
+                    <button id="mcOpt0" type="button" class="btn-choice" onclick="answerMcq(0)" disabled>A</button>
+                    <button id="mcOpt1" type="button" class="btn-choice" onclick="answerMcq(1)" disabled>B</button>
+                    <button id="mcOpt2" type="button" class="btn-choice" onclick="answerMcq(2)" disabled>C</button>
+                </div>
+                <div id="mfFeedback" class="feedback-strip"></div>
+            </div>
+
+            <div style="margin-top:12px; text-align:center;">
+                <button id="startMfBtn" type="button" onclick="startMythFactGame()">Mulai Tantangan</button>
+            </div>
+            <div id="mfResult" class="result-box"></div>
+        </div>
+    </div>
+
+    <!-- 6. ESAI REFLEKSI AKHIR -->
+    <div class="section">
+        <h2>6. Esai Refleksi Diri</h2>
+        <label for="reflectionEssay" class="essay-label">
+            Setelah mempelajari bahaya rokok dan vape, mencoba simulasi, dan melihat total kerugian biayanya dalam setahun, apa satu kebiasaan atau target positif yang akan kamu lakukan untuk menjaga kesehatan dan masa depanmu?
+        </label>
+        <textarea id="reflectionEssay" placeholder="Tulis refleksimu di sini (minimal 30 karakter)..." oninput="updateCharCount()"></textarea>
+        <div class="essay-footer">
+            <span id="charCount">0 karakter</span>
+            <span>Tersimpan otomatis di browser (localStorage)</span>
+        </div>
+        <button onclick="saveEssay()">Simpan Esai Refleksi</button>
+        <div id="essayResult" class="result-box"></div>
+    </div>
+</div>
+
+<script>
+    // --- SCANNER BIBIR ---
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const scanResult = document.getElementById('scanResult');
+    const laserLine = document.getElementById('laserLine');
+
+    async function startCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            scanResult.style.display = "none";
+        } catch (err) {
+            alert("Kamera tidak dapat diakses. Pastikan izin kamera di browser sudah aktif.");
+        }
+    }
+
+    function stopCamera() {
+        laserLine.style.display = "none";
+        const stream = video.srcObject;
+        if (stream) {
+            stream.getTracks().forEach((track) => track.stop());
+            video.srcObject = null;
+        }
+        scanResult.style.display = "block";
+        scanResult.style.backgroundColor = "rgba(255, 255, 255, 0.06)";
+        scanResult.style.border = "1px solid #555555";
+        scanResult.style.color = "#dddddd";
+        scanResult.innerHTML = "Kamera dimatikan.";
+    }
+
+    function scanLip() {
+        if (!video.srcObject) {
+            alert("Klik 'Aktifkan Kamera' terlebih dahulu.");
+            return;
+        }
+
+        laserLine.style.display = "block";
+        scanResult.style.display = "none";
+
+        setTimeout(() => {
+            laserLine.style.display = "none";
+
+            const ctx = canvas.getContext('2d');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            const centerX = Math.floor(canvas.width / 2);
+            const centerY = Math.floor(canvas.height / 2);
+            const pixel = ctx.getImageData(centerX, centerY, 1, 1).data;
+            const r = pixel[0];
+            const g = pixel[1];
+
+            scanResult.style.display = "block";
+            if (r > 115 && r > g + 18) {
+                scanResult.style.backgroundColor = "rgba(46, 204, 113, 0.14)";
+                scanResult.style.border = "1px solid #2ecc71";
+                scanResult.style.color = "#90ee90";
+                scanResult.innerHTML = "<strong>Hasil Simulasi:</strong> Area target terlihat cukup cerah. Catatan: ini simulasi edukasi sederhana, bukan diagnosis medis.";
+            } else {
+                scanResult.style.backgroundColor = "rgba(255, 43, 43, 0.14)";
+                scanResult.style.border = "1px solid #ff2b2b";
+                scanResult.style.color = "#ff9e9e";
+                scanResult.innerHTML = "<strong>Hasil Simulasi:</strong> Area target tampak lebih gelap/redup (bisa karena pencahayaan ruangan atau efek penyempitan pembuluh darah akibat nikotin). Ini hanya simulasi edukasi, bukan diagnosis medis.";
+            }
+        }, 1400);
+    }
+
+    // --- SIMULASI PARU-PARU (PENJELASAN PER PERSEN + HITUNGAN HARI MENUJU 1 TAHUN) ---
+    const TOTAL_YEAR_DAYS = 365;
+    let damageLevel = 0; // 0, 20, 40, 60, 80, 100 -> kesehatan 100% sampai 0%
+
+    const lungDescriptions = {
+        100: "<strong>100% (Sehat &amp; Bersih):</strong> Kantung udara (alveoli) bersih, silia saluran napas bekerja normal menyaring kotoran, dan suplai oksigen optimal.",
+        80: "<strong>80% (Paparan Awal):</strong> Nikotin dan aerosol mulai memicu iritasi ringan pada dinding saluran napas serta mempersempit pembuluh darah kapiler.",
+        60: "<strong>60% (Penurunan Efisiensi):</strong> Silia pembersih melambat dan lendir mulai menumpuk, sehingga napas terasa sedikit lebih berat saat beraktivitas.",
+        40: "<strong>40% (Iritasi &amp; Tar Terbentuk):</strong> Bercak tar dan residu kimia kian menempel; risiko batuk berulang, sesak napas, dan penurunan stamina makin terasa.",
+        20: "<strong>20% (Peradangan Berat):</strong> Saluran napas menyempit akibat peradangan dan penumpukan zat berbahaya, membuat ritme napas jauh lebih cepat.",
+        0: "<strong>0% (Kondisi Kritis):</strong> Kapasitas fungsi paru berada di titik terendah pada simulasi dengan penumpukan tar maksimal dan risiko gangguan pernapasan akut."
+    };
+
+    const leftLobe = document.getElementById('leftLobe');
+    const rightLobe = document.getElementById('rightLobe');
+    const tarSpots = document.getElementById('tarSpots');
+    const lungSvg = document.getElementById('lungSvg');
+    const lungStatus = document.getElementById('lungStatus');
+    const healthBar = document.getElementById('healthBar');
+    const lungDetailText = document.getElementById('lungDetailText');
+    const lungDayCount = document.getElementById('lungDayCount');
+    const lungDayLeft = document.getElementById('lungDayLeft');
+    const yearBarFill = document.getElementById('yearBarFill');
+
+    function triggerSmoke() {
+        const puffs = [
+            document.getElementById('smoke1'),
+            document.getElementById('smoke2'),
+            document.getElementById('smoke3')
+        ];
+        puffs.forEach((puff, idx) => {
+            puff.classList.remove('smoke-active');
+            void puff.offsetWidth;
+            setTimeout(() => {
+                puff.classList.add('smoke-active');
+            }, idx * 120);
+        });
+    }
+
+    function smokeAction() {
+        triggerSmoke();
+        if (damageLevel < 100) {
+            damageLevel += 20;
+        }
+        updateLungs();
+    }
+
+    function resetLungs() {
+        damageLevel = 0;
+        updateLungs();
+    }
+
+    function updateLungs() {
+        const red = Math.max(45, Math.round(255 - damageLevel * 2.1));
+        const green = Math.max(35, Math.round(107 - damageLevel * 0.72));
+        const blue = Math.max(35, Math.round(129 - damageLevel * 0.94));
+        const color = `rgb(${red}, ${green}, ${blue})`;
+
+        leftLobe.setAttribute('fill', color);
+        rightLobe.setAttribute('fill', color);
+        tarSpots.style.opacity = damageLevel / 100;
+
+        const speed = Math.max(0.7, 3.2 - damageLevel * 0.025);
+        lungSvg.style.animationDuration = speed + "s";
+
+        const health = 100 - damageLevel;
+        healthBar.style.width = health + "%";
+        if (health > 60) {
+            healthBar.style.background = "#2ecc71";
+        } else if (health > 20) {
+            healthBar.style.background = "#f39c12";
+        } else {
+            healthBar.style.background = "#ff1e1e";
+        }
+
+        if (damageLevel === 0) {
+            lungStatus.innerHTML = "<strong>Kesehatan Paru-Paru: 100%</strong> — Sehat &amp; Bersih";
+        } else if (damageLevel <= 40) {
+            lungStatus.innerHTML = `<strong>Kesehatan Paru-Paru: ${health}%</strong> — Terpapar residu nikotin &amp; uap kimia`;
+        } else if (damageLevel <= 80) {
+            lungStatus.innerHTML = `<strong>Kesehatan Paru-Paru: ${health}%</strong> — Iritasi saluran napas &amp; penumpukan tar`;
+        } else {
+            lungStatus.innerHTML = "<strong>Kesehatan Paru-Paru: 0% (KRITIS)</strong> — Risiko tinggi gangguan napas &amp; peradangan paru";
+        }
+
+        lungDetailText.innerHTML = lungDescriptions[health] || lungDescriptions[0];
+
+        const exposureRatio = damageLevel / 100;
+        const currentDay = Math.round(exposureRatio * TOTAL_YEAR_DAYS);
+        const daysLeft = TOTAL_YEAR_DAYS - currentDay;
+
+        lungDayCount.textContent = `Hari ke-${currentDay}`;
+        lungDayLeft.textContent = `${daysLeft} hari`;
+        yearBarFill.style.width = (exposureRatio * 100) + "%";
+    }
+
+    // --- KALKULATOR KERUGIAN & PERBANDINGAN ---
+    let selectedPeriod = "year";
+
+    function formatRupiah(angka) {
+        return "Rp " + Math.round(angka).toLocaleString("id-ID");
+    }
+
+    function selectPeriod(period) {
+        selectedPeriod = period;
+        const map = {
+            week: { card: "cardWeek", badge: "badgeWeek", label: "Pilih Minggu", activeText: "Terpilih (1 Minggu)" },
+            month: { card: "cardMonth", badge: "badgeMonth", label: "Pilih Bulan", activeText: "Terpilih (1 Bulan)" },
+            year: { card: "cardYear", badge: "badgeYear", label: "Pilih Tahun", activeText: "Terpilih (1 Tahun)" }
+        };
+
+        Object.keys(map).forEach((key) => {
+            const cardEl = document.getElementById(map[key].card);
+            const badgeEl = document.getElementById(map[key].badge);
+            const isSelected = key === period;
+            cardEl.classList.toggle("selected-period", isSelected);
+            badgeEl.textContent = isSelected ? map[key].activeText : map[key].label;
+        });
+
+        calculateLoss();
+    }
+
+    function applyPreset() {
+        const presetVal = document.getElementById('habitPreset').value;
+        document.getElementById('weeklySpend').value = presetVal;
+        calculateLoss();
+    }
+
+    function calculateLoss() {
+        const raw = parseFloat(document.getElementById('weeklySpend').value);
+        const weekly = isNaN(raw) || raw < 0 ? 0 : raw;
+        const monthly = weekly * 4;
+        const yearly = weekly * 52;
+
+        document.getElementById('lossWeek').textContent = formatRupiah(weekly);
+        document.getElementById('lossMonth').textContent = formatRupiah(monthly);
+        document.getElementById('lossYear').textContent = formatRupiah(yearly);
+
+        const periodMeta = {
+            week: { amount: weekly, text: "1 minggu" },
+            month: { amount: monthly, text: "1 bulan (4 minggu)" },
+            year: { amount: yearly, text: "1 tahun (52 minggu)" }
+        };
+        const active = periodMeta[selectedPeriod] || periodMeta.year;
+
+        document.getElementById('rewardTitle').textContent =
+            `Jika uang ${formatRupiah(active.amount)} dalam ${active.text} digunakan dengan benar, kamu sudah bisa mendapatkan:`;
+
+        const rewardList = document.getElementById('rewardList');
+        let items = [];
+
+        if (active.amount === 0) {
+            items = [
+                "Masukkan nominal pengeluaran mingguan di atas untuk melihat perbandingan barang atau tabungan."
+            ];
+        } else if (active.amount < 250000) {
+            items = [
+                `Bekal makan sehat & buah segar selama ${active.text}`,
+                "Alat tulis / buku catatan / perlengkapan olahraga ringan",
+                "Tiket masuk kolam renang / lapangan olahraga bersama teman",
+                `Tabungan awal sebesar ${formatRupiah(active.amount)}`
+            ];
+        } else if (active.amount < 1500000) {
+            items = [
+                "Sepatu olahraga berkualitas + perlengkapan sekolah/kuliah",
+                "Paket kuota internet belajar selama beberapa bulan",
+                "Keanggotaan gym / klub olahraga",
+                `Tabungan darurat pelajar sebesar ${formatRupiah(active.amount)}`
+            ];
+        } else if (active.amount < 4000000) {
+            items = [
+                "1 unit Smartphone baru kelas menengah untuk belajar & produktivitas",
+                "1 unit Sepeda lipat / MTB untuk olahraga rutin",
+                "Kursus bahasa asing atau coding bersertifikat",
+                "Modal usaha kecil-kecilan atau tabungan investasi masa depan"
+            ];
+        } else if (active.amount < 8000000) {
+            items = [
+                "1 unit Laptop baru untuk tugas sekolah, kuliah, atau desain",
+                "1 unit Smartphone spesifikasi tinggi + TWS / Smartwatch",
+                "Biaya kursus keahlian intensif + perlengkapan hobi (kamera/alat musik)",
+                "Dana tabungan pendidikan / emas batangan sekitar 3–4 gram"
+            ];
+        } else {
+            items = [
+                "1 unit Laptop gaming/editing spek tinggi atau PC rakitan lengkap",
+                "Uang muka (DP) motor atau biaya penuh kursus/sertifikasi profesional",
+                `Emas batangan sekitar ${Math.max(5, Math.floor(active.amount / 1500000))} gram sebagai aset jangka panjang`,
+                "Modal awal bisnis mandiri + dana darurat yang kuat"
+            ];
+        }
+
+        rewardList.innerHTML = items.map((text) => `<li>${text}</li>`).join("");
+    }
+
+    // --- SOAL BERTAHAP (TAHAP 1 - 3, 6 SOAL) ---
+    const stageAnswers = {
+        q1: "B",
+        q2: "B",
+        q3: "A",
+        q4: "B",
+        q5: "A",
+        q6: "B"
+    };
+    const stageQuestionsMap = {
+        1: ["q1", "q2"],
+        2: ["q3", "q4"],
+        3: ["q5", "q6"]
+    };
+    const stageNamesMap = {
+        1: "TAHAP 1 DARI 3 — DASAR KANDUNGAN & UAP",
+        2: "TAHAP 2 DARI 3 — DAMPAK MEDIS & BIAYA",
+        3: "TAHAP 3 DARI 3 — ANALISIS & SIKAP KRITIS"
+    };
+    const stagePassed = { 1: false, 2: false, 3: false };
+    const stageCorrectCount = { q1: 0, q2: 0, q3: 0, q4: 0, q5: 0, q6: 0 };
+
+    function getSelectedRadio(name) {
+        const radios = document.getElementsByName(name);
+        for (const r of radios) {
+            if (r.checked) return r.value;
+        }
+        return "";
+    }
+
+    function goToStage(stageNum) {
+        [1, 2, 3].forEach((n) => {
+            document.getElementById("stage" + n).classList.toggle("active", n === stageNum);
+        });
+        document.getElementById("stageLabel").textContent = stageNamesMap[stageNum];
+        document.getElementById("quizResult").style.display = "none";
+    }
+
+    function checkStage(stageNum) {
+        const qList = stageQuestionsMap[stageNum];
+        const quizResult = document.getElementById("quizResult");
+        quizResult.style.display = "block";
+
+        for (const qName of qList) {
+            if (!getSelectedRadio(qName)) {
+                quizResult.style.backgroundColor = "rgba(243, 156, 18, 0.14)";
+                quizResult.style.border = "1px solid #f39c12";
+                quizResult.style.color = "#ffd27d";
+                quizResult.innerHTML = "Jawab semua soal pada tahap ini terlebih dahulu sebelum memeriksa.";
+                return;
+            }
+        }
+
+        let correctInStage = 0;
+        for (const qName of qList) {
+            const val = getSelectedRadio(qName);
+            const isRight = val === stageAnswers[qName];
+            stageCorrectCount[qName] = isRight ? 1 : 0;
+            if (isRight) correctInStage++;
+        }
+
+        const totalCorrect = Object.values(stageCorrectCount).reduce((a, b) => a + b, 0);
+        document.getElementById("stageScore").textContent = totalCorrect;
+
+        if (correctInStage === qList.length) {
+            stagePassed[stageNum] = true;
+            if (stageNum < 3) {
+                document.getElementById("nextBtn" + stageNum).disabled = false;
+            }
+            quizResult.style.backgroundColor = "rgba(46, 204, 113, 0.14)";
+            quizResult.style.border = "1px solid #2ecc71";
+            quizResult.style.color = "#90ee90";
+            quizResult.innerHTML = stageNum < 3
+                ? `<strong>Tahap ${stageNum} Tuntas (${correctInStage}/${qList.length} benar)!</strong> Silakan klik tombol <em>Lanjut ke Tahap ${stageNum + 1}</em>.`
+                : `<strong>Semua Tahap Selesai!</strong> Total skor kamu: <strong>${totalCorrect} / 6</strong> benar.`;
+        } else {
+            quizResult.style.backgroundColor = "rgba(255, 43, 43, 0.14)";
+            quizResult.style.border = "1px solid #ff2b2b";
+            quizResult.style.color = "#ff9e9e";
+            quizResult.innerHTML = `<strong>Tahap ${stageNum}: ${correctInStage}/${qList.length} benar.</strong> Coba periksa kembali jawabanmu dan tekan <em>Periksa Tahap ${stageNum}</em> lagi.`;
+        }
+    }
+
+    // --- MINI GAME REFLEKSI: MITOS VS FAKTA + SOAL KILAT (MAX SALAH 5) ---
+    const MAX_MISTAKES = 5;
+    const mfCards = [
+        {
+            type: "mf",
+            text: "Uap vape hanya berisi air biasa sehingga aman untuk kantung udara paru-paru.",
+            isFact: false,
+            note: "Mitos: cairan vape dipanaskan menjadi aerosol kimia yang dapat memicu peradangan paru."
+        },
+        {
+            type: "mf",
+            text: "Nikotin dapat memicu penyempitan pembuluh darah dan memengaruhi aliran oksigen.",
+            isFact: true,
+            note: "Fakta: vasokonstriksi akibat nikotin membebani sirkulasi dan pembuluh darah."
+        },
+        {
+            type: "mcq",
+            text: "Soal Kilat: Istilah medis untuk cedera paru akut terkait penggunaan rokok elektrik/vape adalah...",
+            options: ["A. EVALI", "B. Vitamin C", "C. Kalsium"],
+            correctIndex: 0,
+            note: "EVALI merupakan cedera paru terkait penggunaan produk rokok elektrik atau vaping."
+        },
+        {
+            type: "mf",
+            text: "Vape beraroma buah tidak berpotensi menimbulkan kecanduan nikotin.",
+            isFact: false,
+            note: "Mitos: banyak produk vape tetap mengandung nikotin adiktif meski beraroma manis/buah."
+        },
+        {
+            type: "mcq",
+            text: "Soal Kilat: Jika pengeluaran mingguan Rp 100.000, berapa total biaya dalam 52 minggu (1 tahun)?",
+            options: ["A. Rp 1.200.000", "B. Rp 5.200.000", "C. Rp 400.000"],
+            correctIndex: 1,
+            note: "Rp 100.000 x 52 minggu = Rp 5.200.000 per tahun."
+        },
+        {
+            type: "mf",
+            text: "Menghindari rokok dan vape sejak dini membantu menjaga kapasitas paru tetap optimal.",
+            isFact: true,
+            note: "Fakta: bebas paparan asap/aerosol melindungi jaringan paru dari kerusakan berulang."
+        },
+        {
+            type: "mcq",
+            text: "Soal Kilat: Dampak langsung nikotin pada pembuluh darah kapiler adalah...",
+            options: ["A. Melebar drastis", "B. Menyempit (vasokonstriksi)", "C. Menjadi transparan"],
+            correctIndex: 1,
+            note: "Nikotin memicu penyempitan pembuluh darah sehingga aliran darah dan oksigen menurun."
+        }
+    ];
+
+    const cardBadgeEl = document.getElementById('cardBadge');
+    const statementBox = document.getElementById('statementBox');
+    const cardBar = document.getElementById('cardBar');
+    const mfScoreEl = document.getElementById('mfScore');
+    const mfComboEl = document.getElementById('mfCombo');
+    const mfMistakesEl = document.getElementById('mfMistakes');
+    const mfTimeEl = document.getElementById('mfTime');
+    const mfFeedbackEl = document.getElementById('mfFeedback');
+    const mfActionsEl = document.getElementById('mfActions');
+    const mcActionsEl = document.getElementById('mcActions');
+    const btnFact = document.getElementById('btnFact');
+    const btnMyth = document.getElementById('btnMyth');
+    const mcButtons = [
+        document.getElementById('mcOpt0'),
+        document.getElementById('mcOpt1'),
+        document.getElementById('mcOpt2')
+    ];
+    const startMfBtn = document.getElementById('startMfBtn');
+    const mfResultEl = document.getElementById('mfResult');
+
+    let mfActive = false;
+    let mfScore = 0;
+    let mfStreak = 0;
+    let mfMistakes = 0;
+    let mfTotalTime = 30;
+    let currentCard = null;
+    let cardElapsed = 0;
+    const cardDuration = 6500;
+    let mfGlobalTimer = null;
+    let mfFrameId = null;
+    let mfLastTick = 0;
+    let recentIndexes = [];
+
+    function setCardButtonsEnabled(enabled) {
+        btnFact.disabled = !enabled;
+        btnMyth.disabled = !enabled;
+        mcButtons.forEach((b) => { b.disabled = !enabled; });
+    }
+
+    function pickNextCard() {
+        let idx = Math.floor(Math.random() * mfCards.length);
+        if (mfCards.length > 1 && recentIndexes.includes(idx)) {
+            idx = (idx + 1) % mfCards.length;
+        }
+        recentIndexes.push(idx);
+        if (recentIndexes.length > 2) recentIndexes.shift();
+
+        currentCard = mfCards[idx];
+        cardElapsed = 0;
+        statementBox.textContent = currentCard.text;
+        cardBar.style.width = "100%";
+
+        if (currentCard.type === "mcq") {
+            cardBadgeEl.textContent = "Soal Kilat";
+            mfActionsEl.style.display = "none";
+            mcActionsEl.style.display = "flex";
+            currentCard.options.forEach((optText, i) => {
+                mcButtons[i].textContent = optText;
+            });
+        } else {
+            cardBadgeEl.textContent = "Mitos atau Fakta";
+            mcActionsEl.style.display = "none";
+            mfActionsEl.style.display = "flex";
+        }
+    }
+
+    function startMythFactGame() {
+        clearInterval(mfGlobalTimer);
+        cancelAnimationFrame(mfFrameId);
+
+        mfActive = true;
+        mfScore = 0;
+        mfStreak = 0;
+        mfMistakes = 0;
+        mfTotalTime = 30;
+        recentIndexes = [];
+        mfLastTick = performance.now();
+
+        mfScoreEl.textContent = mfScore;
+        mfComboEl.textContent = "x1";
+        mfMistakesEl.textContent = mfMistakes;
+        mfTimeEl.textContent = mfTotalTime;
+        mfFeedbackEl.textContent = "";
+        mfResultEl.style.display = "none";
+
+        setCardButtonsEnabled(true);
+        startMfBtn.disabled = true;
+
+        pickNextCard();
+
+        mfGlobalTimer = setInterval(() => {
+            mfTotalTime--;
+            mfTimeEl.textContent = mfTotalTime;
+            if (mfTotalTime <= 0) {
+                endMythFactGame(false);
+            }
+        }, 1000);
+
+        mfFrameId = requestAnimationFrame(loopMythFactCard);
+    }
+
+    function registerMistake(reasonPrefix) {
+        mfStreak = 0;
+        mfComboEl.textContent = "x1";
+        mfMistakes++;
+        mfMistakesEl.textContent = mfMistakes;
+        mfFeedbackEl.textContent = `${reasonPrefix} (${mfMistakes}/${MAX_MISTAKES} salah) — ${currentCard.note}`;
+
+        if (mfMistakes >= MAX_MISTAKES) {
+            endMythFactGame(true);
+            return true;
+        }
+        return false;
+    }
+
+    function loopMythFactCard(now) {
+        if (!mfActive) return;
+        const dt = now - mfLastTick;
+        mfLastTick = now;
+        cardElapsed += dt;
+
+        const pct = Math.max(0, 100 - (cardElapsed / cardDuration) * 100);
+        cardBar.style.width = pct + "%";
+
+        if (cardElapsed >= cardDuration) {
+            const reachedLimit = registerMistake("Waktu kartu habis!");
+            if (!reachedLimit) {
+                pickNextCard();
+                mfFrameId = requestAnimationFrame(loopMythFactCard);
+            }
+            return;
+        }
+
+        mfFrameId = requestAnimationFrame(loopMythFactCard);
+    }
+
+    function recordGameAnswer(isCorrect) {
+        if (!mfActive) return;
+        if (isCorrect) {
+            mfStreak++;
+            const multiplier = Math.min(4, 1 + Math.floor((mfStreak - 1) / 2));
+            mfScore += 20 * multiplier;
+            mfComboEl.textContent = "x" + multiplier;
+            mfFeedbackEl.textContent = `Benar (+${20 * multiplier})! ${currentCard.note}`;
+            mfScoreEl.textContent = mfScore;
+            pickNextCard();
+        } else {
+            const reachedLimit = registerMistake("Kurang tepat.");
+            if (!reachedLimit) {
+                pickNextCard();
+            }
+        }
+    }
+
+    function answerMythFact(userSaysFact) {
+        if (!mfActive || !currentCard || currentCard.type !== "mf") return;
+        recordGameAnswer(userSaysFact === currentCard.isFact);
+    }
+
+    function answerMcq(choiceIdx) {
+        if (!mfActive || !currentCard || currentCard.type !== "mcq") return;
+        recordGameAnswer(choiceIdx === currentCard.correctIndex);
+    }
+
+    function endMythFactGame(hitMistakeLimit) {
+        mfActive = false;
+        clearInterval(mfGlobalTimer);
+        cancelAnimationFrame(mfFrameId);
+
+        setCardButtonsEnabled(false);
+        startMfBtn.disabled = false;
+        cardBar.style.width = "0%";
+        cardBadgeEl.textContent = hitMistakeLimit ? "Batas Salah Tercapai" : "Selesai";
+        statementBox.textContent = hitMistakeLimit
+            ? "Permainan berakhir karena jumlah salah mencapai batas maksimal 5 kali."
+            : "Tantangan selesai! Klik 'Mulai Tantangan' untuk bermain lagi.";
+
+        mfResultEl.style.display = "block";
+        if (hitMistakeLimit) {
+            mfResultEl.style.backgroundColor = "rgba(255, 43, 43, 0.14)";
+            mfResultEl.style.border = "1px solid #ff2b2b";
+            mfResultEl.style.color = "#ff9e9e";
+            mfResultEl.innerHTML = `<strong>Batas Salah Tercapai (5/5)!</strong> Skor akhir kamu: <strong>${mfScore} poin</strong>. Coba mainkan lagi dan perhatikan catatan fakta medisnya.`;
+        } else {
+            mfResultEl.style.backgroundColor = "rgba(46, 204, 113, 0.14)";
+            mfResultEl.style.border = "1px solid #2ecc71";
+            mfResultEl.style.color = "#90ee90";
+            mfResultEl.innerHTML = `<strong>Skor Akhir: ${mfScore} poin</strong> (Salah: <strong>${mfMistakes}/${MAX_MISTAKES}</strong>). Memahami fakta medis dan hitungan biaya membantu kita mengambil keputusan yang lebih sehat.`;
+        }
+    }
+
+    // --- ESAI REFLEKSI ---
+    const essayInput = document.getElementById('reflectionEssay');
+    const charCountEl = document.getElementById('charCount');
+    const essayResultEl = document.getElementById('essayResult');
+
+    function updateCharCount() {
+        const len = essayInput.value.length;
+        charCountEl.textContent = `${len} karakter`;
+        localStorage.setItem('refleksiVapeRokok', essayInput.value);
+    }
+
+    function saveEssay() {
+        const text = essayInput.value.trim();
+        essayResultEl.style.display = "block";
+
+        if (text.length < 30) {
+            essayResultEl.style.backgroundColor = "rgba(243, 156, 18, 0.14)";
+            essayResultEl.style.border = "1px solid #f39c12";
+            essayResultEl.style.color = "#ffd27d";
+            essayResultEl.innerHTML = "Tulis refleksimu minimal 30 karakter agar ide dan komitmenmu lebih jelas.";
+            return;
+        }
+
+        localStorage.setItem('refleksiVapeRokok', text);
+        essayResultEl.style.backgroundColor = "rgba(46, 204, 113, 0.14)";
+        essayResultEl.style.border = "1px solid #2ecc71";
+        essayResultEl.style.color = "#90ee90";
+        essayResultEl.innerHTML = "<strong>Esai Refleksi Tersimpan!</strong> Komitmen positifmu sudah tercatat di browser ini.";
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        updateLungs();
+        calculateLoss();
+        const saved = localStorage.getItem('refleksiVapeRokok');
+        if (saved) {
+            essayInput.value = saved;
+            updateCharCount();
+        }
+    });
+</script>
+
+</body>
+</html>
